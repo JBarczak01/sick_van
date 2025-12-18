@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🚐 THE OWENS VAN HAS AWAKENED</title>
+
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    text-align: center;
+    padding: 24px;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 3.4rem);
+    color: #ffffff;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px black;
+  }
+
+  p {
+    font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+    margin: 10px 0;
+    color: #e0f7ff;
+  }
+
+  button {
+    font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+    padding: 18px 32px;
+    border: none;
+    border-radius: 16px;
+    background-color: #ffcc00;
+    color: black;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 0 0 10px black;
+  }
+
+  button:hover {
+    background-color: #ffaa00;
+  }
+
+  .danger {
+    background: #ff4444;
+    color: white;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  @keyframes shake {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(8px, 6px) rotate(2deg); }
+    50% { transform: translate(-8px, -6px) rotate(-2deg); }
+    75% { transform: translate(6px, -8px) rotate(1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+  }
+
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 16px;
+    top: -20px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(120vh) rotate(720deg);
+    }
+  }
+
+  #scanBox {
+    width: 90%;
+    max-width: 520px;
+    margin: 20px auto;
+    padding: 16px;
+    background: #000;
+    color: #0f0;
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 1rem;
+    box-shadow: 0 0 12px #0f0;
+  }
+
+  #bar {
+    height: 14px;
+    width: 0%;
+    background: #0f0;
+    margin-top: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<h1 id="title">🚐 THE OWENS VAN HAS AWAKENED</h1>
+<p id="subtitle">Press the button to disturb the universe</p>
+
+<button onclick="startLegendary()">🔑 Start The Van 🔑</button>
+<button onclick="honkHorn()">📣 HONK HONK 📣</button>
+<button id="sorryBtn" class="danger hidden" onclick="sorryClicked()">🙏 APOLOGIZE TO THE VAN</button>
+
+<div id="scanBox" class="hidden">
+  Running Van Diagnostics… <span id="pct">0%</span>
+  <div id="bar"></div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-epic.mp3">
+</audio>
+
+<audio id="horn">
+  <source src="https://www.soundjay.com/transportation/sounds/car-horn-1.mp3">
+</audio>
+
+<audio id="rev">
+  <source src="https://www.soundjay.com/transportation/sounds/car-engine-rev-1.mp3">
+</audio>
+
+<script>
+  const popups = [
+    "🚐 THE OWENS VAN DEMANDS RESPECT",
+    "🔥 VAN POWER LEVEL: MAXIMUM 🔥",
+    "💥 ERROR: TOO MUCH VAN ENERGY 💥",
+    "😈 THE VAN SEES ALL 😈",
+    "🛞 ROLLING INTO CHAOS 🛞",
+    "😂 YOU CAN’T OUTRUN THE OWENS VAN 😂",
+    "🚨 VAN ALERT: YOU ARE NOT PREPARED 🚨",
+    "🌪️ THE VAN HAS ASCENDED 🌪️"
+  ];
+
+  const titles = [
+    "🚨 OWENS VAN EMERGENCY 🚨",
+    "😈 THE VAN IS IN CONTROL",
+    "🛞 ROLLING INTO MADNESS",
+    "🔥 VAN OVERDRIVE ACTIVATED",
+    "😂 YOU THOUGHT IT WAS SAFE"
+  ];
+
+  let speed = 1000;
+  let count = 0;
+  let scan = 0;
+
+  function rand(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function popup() {
+    alert(rand(popups));
+  }
+
+  function honkHorn() {
+    document.getElementById("horn").play();
+  }
+
+  function chaos() {
+    popup();
+    count++;
+    document.title = rand(titles);
+
+    if (count > 3) {
+      document.body.style.animation = "shake 0.15s infinite";
+    }
+
+    if (speed > 200) {
+      speed -= 100;
+    }
+
+    if (count === 4) startConfetti();
+    if (count === 8) startFakeScan();
+    if (count === 12) {
+      document.getElementById("sorryBtn").classList.remove("hidden");
+    }
+    if (count === 20) {
+      finale();
+      return;
+    }
+
+    setTimeout(chaos, speed);
+  }
+
+  function startLegendary() {
+    document.getElementById("music").play();
+    document.getElementById("rev").play();
+    chaos();
+  }
+
+  function startConfetti() {
+    for (let i = 0; i < 150; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+      c.style.animationDuration = Math.random() * 2 + 1 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+  }
+
+  function startFakeScan() {
+    const box = document.getElementById("scanBox");
+    const pct = document.getElementById("pct");
+    const bar = document.getElementById("bar");
+    box.classList.remove("hidden");
+
+    const timer = setInterval(() => {
+      scan += 10;
+      pct.textContent = scan + "%";
+      bar.style.width = scan + "%";
+      if (scan >= 100) clearInterval(timer);
+    }, 200);
+  }
+
+  function sorryClicked() {
+    alert("😈 TOO LATE. THE VAN ACCEPTS YOUR FATE.");
+  }
+
+  function finale() {
+    document.body.style.animation = "none";
+    document.getElementById("scanBox").classList.add("hidden");
+    document.getElementById("sorryBtn").classList.add("hidden");
+
+    document.getElementById("title").textContent = "🚐 THE OWENS VAN REIGNS SUPREME 🚐";
+    document.getElementById("subtitle").textContent =
+      "The van has spoken. The prophecy is fulfilled.";
+
+    startConfetti();
+    honkHorn();
+  }
+
+  window.onbeforeunload = () =>
+    "THE VAN IS NOT DONE WITH YOU";
+</script>
+
+</body>
+</html>
